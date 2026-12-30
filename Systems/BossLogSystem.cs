@@ -147,7 +147,7 @@ namespace BossChecklist.Systems
 		public override void UpdateUI(GameTime gameTime) {
 			bossChecklistInterface?.Update(gameTime);
 			BossLogInterface?.Update(gameTime);
-			BossRadarUI?.Update(gameTime);
+			BossRadarUIInterface?.Update(gameTime); // update through the UserInterface so its MousePosition stays current (it becomes UserInterface.ActiveInstance when drawn)
 		}
 
 		public override void ModifyTransformMatrix(ref SpriteViewMatrix transform) {
