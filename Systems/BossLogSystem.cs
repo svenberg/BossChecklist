@@ -197,7 +197,8 @@ namespace BossChecklist.Systems
 
 				layers.Insert(++mouseTextIndex, new LegacyGameInterfaceLayer("BossChecklist: Boss Radar",
 					delegate {
-						BossRadarUIInterface.Draw(Main.spriteBatch, new GameTime());
+						if (BossChecklist.FeatureConfig.EnableBossRadar) // skip entirely when disabled, so the radar doesn't become UserInterface.ActiveInstance for nothing
+							BossRadarUIInterface.Draw(Main.spriteBatch, new GameTime());
 						return true;
 					},
 					InterfaceScaleType.UI)
